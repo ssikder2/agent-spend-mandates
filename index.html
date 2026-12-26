@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mandate Gate · spending rules for an AI shopping agent</title>
+  <meta name="description" content="A browser playground for checking an AI shopping agent's purchases against a cardholder's spending rules.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Inspired by problems in agent-led card payments</p>
+      <h1><span class="logo-mark" aria-hidden="true">◇</span> Mandate Gate</h1>
+      <p class="lede">
+        Set the spending rules a cardholder gives their AI shopping agent, then replay the
+        agent's purchase requests. Each one is approved, declined or held for the cardholder,
+        and the log names the rule that decided it. Retried requests are never charged twice.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="panel rules-panel">
+      <h2>Alex's mandate</h2>
+      <p class="hint">Edit any rule. The whole log is re-checked instantly and rows that change outcome flash.</p>
+      <form id="rules-form" autocomplete="off">
+        <label class="field">
+          <span>Per-purchase cap</span>
+          <span class="money-input"><i>$</i><input type="number" name="perPurchaseCap" min="0" step="1" inputmode="decimal"></span>
+        </label>
+        <label class="field">
+          <span>Daily budget</span>
+          <span class="money-input"><i>$</i><input type="number" name="dailyBudget" min="0" step="1" inputmode="decimal"></span>
+        </label>
+        <label class="field">
+          <span>Needs approval above</span>
+          <span class="money-input"><i>$</i><input type="number" name="approvalThreshold" min="0" step="1" inputmode="decimal"></span>
+        </label>
+        <fieldset class="field">
+          <legend>Allowed categories</legend>
+          <div id="category-list" class="category-list"></div>
+        </fieldset>
+        <button type="button" id="reset-rules" class="btn btn-ghost">Reset to sample rules</button>
+      </form>
+    </aside>
+
+    <div class="main-column">
+      <section class="panel" aria-labelledby="budget-heading">
+        <h2 id="budget-heading">Today's budget</h2>
+        <div id="meter"></div>
+        <div id="counts" class="counts"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="log-heading">
+        <div class="log-header">
+          <div>
+            <h2 id="log-heading">Agent request log</h2>
+            <p id="progress" class="hint" aria-live="polite"></p>
+          </div>
+          <div class="controls">
+            <button type="button" id="step" class="btn">Step</button>
+            <button type="button" id="play" class="btn btn-primary">Play from start</button>
+            <button type="button" id="reset-demo" class="btn btn-ghost">Reset demo</button>
+          </div>
+        </div>
+        <ol id="log" class="log"></ol>
+      </section>
+
+      <section class="panel" aria-labelledby="agent-heading">
+        <h2 id="agent-heading">Send a request as the agent</h2>
+        <p class="hint">Reuse an existing ID to test idempotency: same details return the original result, different details are refused.</p>
+        <form id="agent-form" class="agent-form" autocomplete="off">
+          <label class="field"><span>Request ID</span><input name="requestId" type="text"></label>
+          <label class="field"><span>Merchant</span><input name="merchant" type="text" value="Trailhead Outfitters"></label>
+          <label class="field"><span>Category</span><select name="category"></select></label>
+          <label class="field"><span>Amount ($)</span><input name="amount" type="number" step="0.01" value="25" inputmode="decimal"></label>
+          <button type="submit" class="btn btn-primary">Send request</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="https://github.com/ssikder2/agent-spend-mandates">Built by Shams Sikder with Claude Code</a>
+      <span class="muted">All cardholders and merchants are fictional. Not affiliated with any company.</span>
+    </div>
+  </footer>
+
+  <!-- Plain scripts (not modules) so the page also works when opened straight from disk. -->
+  <script src="js/money.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/mandate.js"></script>
+  <script src="js/ledger.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
